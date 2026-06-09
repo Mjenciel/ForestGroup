@@ -1,0 +1,766 @@
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100vh;
+}
+
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Raleway", sans-serif;
+  background-color: #777575;
+  color: black;
+}
+
+a {
+  text-decoration: none;
+}
+
+input,
+button,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+textarea {
+  resize: vertical;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+.wrapper {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.white-section {
+  background-color: #fff;
+}
+
+.section-heading {
+  text-align: center;
+  padding-top: 2em;
+  text-transform: uppercase;
+  font-size: 2.4rem;
+  font-weight: 400;
+}
+
+.section-padding {
+  padding: 2em 3em;
+}
+
+.nav__desktop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 7em;
+  background-color: #fff;
+  border-bottom: 1px solid black;
+  z-index: 50;
+}
+.nav__desktop-logo-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  left: 0;
+  margin-left: 15%;
+  width: 40%;
+  height: 100%;
+  padding: 0.5em;
+}
+.nav__desktop-logo-container .company-name {
+  color: #3f3f3f;
+  font-size: 3em;
+}
+.nav__desktop-logo-container .company-name .fa-solid {
+  margin-right: 0.2em;
+}
+.nav__desktop-items-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  right: 0;
+  margin-right: 5%;
+  width: 40%;
+  max-width: 600px;
+  height: 100%;
+}
+.nav__desktop-items-container .nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25%;
+  height: 100%;
+  color: black;
+  font-size: 1.5em;
+  transition: background-color 0.3s, color 0.3s;
+}
+.nav__desktop-items-container .nav-item:hover {
+  background-color: black;
+  color: #fff;
+}
+.nav__desktop-items-container .nav-item--active {
+  background-color: #35e68d;
+}
+.nav__mobile {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  top: 0;
+  left: 0;
+  transform: translateX(-100%);
+  height: 100vh;
+  width: 100%;
+  max-width: 1200px;
+  background-color: #fff;
+  transition: transform 0.3s;
+  overflow: hidden;
+  z-index: 100;
+}
+.nav__mobile--active {
+  transform: translateX(0);
+}
+.nav__mobile-logo-container {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 0;
+  left: 50%;
+  height: 30%;
+  width: 100%;
+  transform: translateX(-50%);
+  font-size: 3.4rem;
+}
+.nav__mobile-logo-container .company-name {
+  color: #3f3f3f;
+}
+.nav__mobile-logo-container .company-name .fa-solid {
+  margin-right: 0.2em;
+}
+.nav__mobile-items-container {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  inset: 0;
+  top: 20%;
+  height: 60%;
+  overflow: hidden;
+}
+.nav__mobile-items-container .nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6em;
+  margin: 0.6em;
+  font-size: 2rem;
+  text-transform: uppercase;
+  width: 30%;
+  color: black;
+  border-bottom: 1px solid #f7f1f1;
+}
+.nav__mobile-items-container .nav-item:last-child {
+  border-bottom: none;
+}
+
+.hamburger {
+  position: fixed;
+  top: 1em;
+  left: 4em;
+  padding: 2em;
+  transform: translateX(-50%);
+  z-index: 500;
+}
+.hamburger-inner, .hamburger-inner::before, .hamburger-inner::after {
+  background-color: #fff;
+  z-index: 500;
+}
+.hamburger-dark-inner, .hamburger-dark-inner::before, .hamburger-dark-inner::after {
+  background-color: black;
+  z-index: 500;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 50vh;
+  padding: 3em;
+  background-image: url("../img/sasint-jungle-1807476_640.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.header__shadow {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+}
+.header__text {
+  margin-bottom: 0.3em;
+  padding-top: 2em;
+  font-size: 2.2rem;
+  color: #fff;
+  font-weight: 300;
+  z-index: 20;
+}
+.header__heading {
+  font-size: 2.4rem;
+  color: #fff;
+  z-index: 20;
+}
+
+.aboutus {
+  scroll-margin-top: 7em;
+  overflow: hidden;
+}
+.aboutus__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: 2em;
+}
+.aboutus__img {
+  width: 100%;
+  height: auto;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.aboutus__box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+}
+.aboutus__box-title {
+  margin-bottom: 0.5em;
+  font-size: 2rem;
+}
+.aboutus__box-text {
+  margin-bottom: 3em;
+  font-size: 1.6rem;
+}
+
+.adventure {
+  position: relative;
+  height: 25vh;
+}
+.adventure .hero__img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-image: url("../img/jonpauling-girl-5785590_640.jpg");
+  background-position: center;
+  background-size: cover;
+}
+.adventure .hero__shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  z-index: 10;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+.adventure .hero__text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  color: #fff;
+  border: 1px solid #fff;
+  z-index: 14;
+}
+.adventure .hero__text-one {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 600;
+  padding: 1em;
+  border: 1px solid #fff;
+}
+
+.offert {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.offert__heading {
+  text-align: center;
+  font-weight: 500;
+  font-size: 1.6rem;
+  padding: 2em 0;
+}
+.offert__box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+.offert__box-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 270px;
+  padding: 2em;
+  margin: 2em 2em 5em 2em;
+  box-shadow: 0 3px 5px 1px #cfcaca;
+  border-radius: 5px;
+}
+.offert__box-card-title {
+  text-align: center;
+  padding: 0.8em;
+  font-size: 2.4rem;
+  font-weight: 500;
+}
+.offert__box-card-price {
+  text-align: center;
+  font-weight: bold;
+  font-size: 5rem;
+  padding-bottom: 0.7em;
+}
+.offert__box-card-options {
+  font-size: 1.6rem;
+}
+.offert__box-card-options-option {
+  display: block;
+  margin-block-start: 1em;
+  margin-block-end: 1em;
+}
+.offert__box-card-options-option .fa-check {
+  color: green;
+}
+.offert__box-card-options-option .fa-minus {
+  color: grey;
+}
+.offert__box-card-options-option .fa-solid {
+  padding-right: 0.5em;
+  font-size: 1.6rem;
+}
+.offert__box-card-options-option-out {
+  color: grey;
+}
+.offert__box-card-btn {
+  width: 230px;
+  height: 3em;
+  margin: 1.6em 1.6em;
+  border-radius: 6px;
+  padding: 1em 0.5em;
+  box-shadow: 0 3px 5px 1px #cfcaca;
+  background-color: #fff;
+  color: black;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+.offert__box-card-btn:hover {
+  background-color: #35e68d;
+  box-shadow: 0 3px 5px 1px rgba(53, 230, 141, 0.5);
+}
+.offert__btn {
+  display: block;
+  text-align: center;
+  line-height: 3em;
+  width: 300px;
+  height: 3em;
+  margin: 2em auto 4em;
+  color: black;
+  border-radius: 6px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  background-color: #fff;
+  box-shadow: 0 3px 5px 1px #cfcaca;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+.offert__btn:hover {
+  background-color: #35e68d;
+  box-shadow: 0 3px 5px 1px rgba(53, 230, 141, 0.5);
+}
+
+.contact .section-heading {
+  margin-bottom: 2em;
+}
+.contact .succes-info {
+  font-size: 1.6rem;
+  color: #15b364;
+  opacity: 0;
+}
+.contact__text {
+  font-size: 1.7rem;
+  text-align: center;
+  margin-bottom: 4em;
+}
+.contact__msg {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 1.5em;
+}
+.contact__msg .fa-solid {
+  margin-right: 0.5em;
+}
+.contact__phone {
+  font-size: 2rem;
+  text-align: center;
+  margin: 2.5em;
+}
+.contact__phone .fa-solid {
+  margin-right: 0.5em;
+}
+.contact__phone-box {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  height: 15vh;
+  margin-bottom: 5em;
+}
+.contact__phone-number {
+  font-size: 2.8rem;
+  padding: 0.7em 1.4em;
+  border: 1px solid green;
+  border-radius: 50px;
+  transition: background-color 0.3s;
+}
+.contact__phone-number:hover {
+  background-color: #35e68d;
+}
+.contact__location {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 1.5em;
+}
+.contact__location .fa-solid {
+  margin-right: 0.5em;
+}
+.contact__location-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2em;
+}
+.contact__location-box-map {
+  width: 80vw;
+  height: 60vh;
+}
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 7em;
+}
+.contact__form-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.contact__form-box-label {
+  font-size: 1.8rem;
+  margin-bottom: 0.3em;
+}
+.contact__form-box-input {
+  width: 75vw;
+  height: 2.8em;
+  padding: 1em;
+}
+.contact__form-box-textarea {
+  width: 75vw;
+  min-height: 5em;
+  max-height: 60vh;
+  padding: 1em;
+}
+.contact__form-box .error-input {
+  margin: 0.4em 0 1.5em;
+  font-size: 1.5rem;
+  color: #db2020;
+  opacity: 0;
+}
+.contact__form-btn {
+  width: 170px;
+  height: 3em;
+  margin: 1.6em 1.6em;
+  padding: 1em 0.5em;
+  border-radius: 6px;
+  box-shadow: 0 3px 5px 1px #cfcaca;
+  background-color: #fff;
+  color: black;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+.contact__form-btn:hover {
+  background-color: #35e68d;
+  box-shadow: 0 3px 5px 1px rgba(53, 230, 141, 0.5);
+}
+
+.footer {
+  background-color: #f7f1f1;
+}
+.footer__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+}
+.footer__content-company {
+  padding: 1em;
+  margin: 0.5em 0;
+  font-size: 2rem;
+}
+.footer__content-company-name {
+  color: #3f3f3f;
+}
+.footer__content-company .fa-solid {
+  margin-right: 0.2em;
+}
+.footer__content-box {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 100vw;
+  gap: 5em;
+}
+.footer__content-box-items {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 8em;
+  gap: 0.5em;
+  margin: 0 1em 1em;
+}
+.footer__content-box-items--last {
+  justify-content: flex-start;
+}
+.footer__content-box-items-title {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-bottom: 0.4em;
+}
+.footer__content-box-items-item {
+  font-size: 1.2rem;
+  color: #7c7b7b;
+}
+.footer__info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2em;
+  border-top: 1px solid rgba(0, 0, 0, 0.4941176471);
+  padding: 2em;
+}
+.footer__info .footer__year {
+  margin-right: 0.3em;
+}
+
+@media (max-width: 576px) {
+  .aboutus__box-title {
+    margin-top: 1.5em;
+  }
+  .adventure .hero__text-one {
+    font-size: 2rem;
+    padding: 1em;
+  }
+  .footer__content-box {
+    gap: 3em;
+  }
+}
+@media (min-width: 576px) {
+  .section-heading {
+    font-size: 2.6rem;
+    margin-top: 1.4em;
+    margin-bottom: 1.4em;
+  }
+  .header__text {
+    font-size: 2.4rem;
+  }
+  .header__heading {
+    font-size: 2.8rem;
+  }
+  .aboutus__box-title {
+    margin-top: 1.5em;
+  }
+  .adventure .hero__text-one {
+    font-size: 2.2rem;
+    padding: 1em 2.5em;
+  }
+  .offert__heading {
+    font-size: 1.8rem;
+  }
+  .offert-btn {
+    width: 380px;
+  }
+  .offert__btn {
+    width: 380px;
+  }
+  .contact .section-heading {
+    margin-top: 0;
+  }
+  .contact__text {
+    font-size: 1.8rem;
+  }
+}
+@media (min-width: 768px) {
+  .section-heading {
+    font-size: 2.8rem;
+    margin-top: 1em;
+  }
+  .hamburger {
+    display: none;
+  }
+  .nav__desktop {
+    display: flex;
+  }
+  .nav__mobile {
+    display: none;
+  }
+  .header {
+    height: 55vh;
+    margin-top: 7em;
+  }
+  .header__text {
+    margin-left: 10%;
+  }
+  .header__heading {
+    margin-left: 10%;
+  }
+  .aboutus {
+    padding-bottom: 15em;
+  }
+  .aboutus__container {
+    flex-direction: row;
+    justify-content: space-evenly;
+  }
+  .aboutus__img {
+    width: 50%;
+  }
+  .aboutus__box {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    margin-left: 4em;
+  }
+  .aboutus__box-title {
+    font-size: 1.8rem;
+    margin-bottom: 0.5em;
+  }
+  .aboutus__box-text {
+    font-size: 1.4rem;
+    margin-bottom: 3em;
+  }
+  .adventure .hero__text-one {
+    font-size: 2.6rem;
+    padding: 1em 4em;
+  }
+  .offert__box {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 3em;
+  }
+  .contact {
+    margin-top: 7em;
+  }
+}
+@media (min-width: 992px) {
+  .header {
+    background-image: url("../img/sasint-jungle-1807476_1280.jpg");
+  }
+  .header__text {
+    margin-left: 17%;
+    padding-top: 5em;
+  }
+  .header__heading {
+    margin-left: 17%;
+  }
+  .aboutus__img {
+    max-height: 350px;
+  }
+  .aboutus .section-heading {
+    font-size: 3rem;
+    margin-top: 1em;
+  }
+  .aboutus__box-title {
+    font-size: 2rem;
+    margin-bottom: 0.5em;
+  }
+  .aboutus__box-text {
+    font-size: 1.6rem;
+    margin-bottom: 3em;
+  }
+  .adventure {
+    height: 30vh;
+  }
+  .adventure .hero__img {
+    background-image: url("../img/jonpauling-girl-5785590_1280.jpg");
+  }
+  .adventure .hero__text-one {
+    font-size: 3rem;
+    padding: 1em 6em;
+  }
+  .footer__content {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 2em;
+  }
+  .footer__content-company {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50vw;
+    font-size: 3.5rem;
+  }
+  .footer__content-box {
+    justify-content: flex-start;
+    margin-top: 2em;
+    width: 50vw;
+    gap: 2em;
+  }
+  .footer__content-box-items-title {
+    font-size: 1.6rem;
+  }
+  .footer__content-box-items-item {
+    font-size: 1.3rem;
+  }
+  .contact__form-box-input, .contact__form-box-textarea {
+    width: 600px;
+  }
+}/*# sourceMappingURL=main.css.map */
